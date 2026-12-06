@@ -24,6 +24,7 @@ One CSV with the columns `Key, Id, Text, Path, Line, Type`. Imports into I2 Loca
 
 - **GitHub Releases:** https://github.com/xleonmoon-eng/unity-text-extractor/releases/latest
 - **itch.io:** https://xleonmoon.itch.io/unity-text-extractor
+- **Medium:** https://medium.com/@xleonmoon/unity-localization-pulling-every-string-out-of-scripts-prefabs-scenes-and-assets-into-one-2213eaa45464
 - **Website:** https://unitytextextractor.tech
 
 ## Requirements
