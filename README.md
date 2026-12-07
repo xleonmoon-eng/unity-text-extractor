@@ -4,6 +4,12 @@ Extract every string from a Unity project — hardcoded in scripts, serialized i
 
 A small Windows tool that scans a Unity project folder outside the Editor, parses C# with Roslyn (a real syntax tree, not regex), reads the serialized text fields inside prefabs, scenes and assets, and exports a single CSV you can hand to a translator.
 
+## Watch the demo
+
+[![Unity Text Extractor demo](https://img.youtube.com/vi/LI8JDFXEeyk/hqdefault.jpg)](https://www.youtube.com/watch?v=LI8JDFXEeyk)
+
+A 2-minute demo: extracting hard-coded strings from C# code, prefabs, scenes and `.asset` files into one translation-ready CSV.
+
 ## What it extracts
 
 - Every C# string literal, normal and interpolated. Placeholders stay intact: `$"{name} earned {coins} coins!"` becomes `"{name} earned {coins} coins!"`
