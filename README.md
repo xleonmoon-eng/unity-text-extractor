@@ -1,3 +1,5 @@
+🚀 **We're live on Product Hunt today** — [Support us on Product Hunt](https://www.producthunt.com/products/unity-text-extractor)
+
 # Unity Text Extractor
 
 Extract every string from a Unity project — hardcoded in scripts, serialized in prefabs, scenes and assets — into one translation-ready CSV.
