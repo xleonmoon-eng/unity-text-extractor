@@ -1,5 +1,3 @@
-🚀 **We're live on Product Hunt today** — [Support us on Product Hunt](https://www.producthunt.com/products/unity-text-extractor)
-
 # Unity Text Extractor
 
 Extract every string from a Unity project — hardcoded in scripts, serialized in prefabs, scenes and assets — into one translation-ready CSV.
@@ -28,6 +26,15 @@ A 2-minute demo: extracting hard-coded strings from C# code, prefabs, scenes and
 
 One CSV with the columns `Key, Id, Text, Path, Line, Type`. Imports into I2 Localization, or opens in Excel / Google Sheets.
 
+| Key | Text | Path | Line |
+|---|---|---|---|
+| wave_counter | Wave {0} of {1} | Assets/Scripts/HUD.cs | 142 |
+| shop_title | Potion Shop | Assets/Prefabs/ShopPanel.prefab | — |
+| quest_intro | The bridge is out. Find another way across. | Assets/Scenes/Village.unity | — |
+| item_desc | Restores 50 HP. | Assets/Data/Items.asset | — |
+
+[Download a sample CSV](https://unitytextextractor.tech/sample.csv)
+
 ## Download
 
 - [**GitHub Releases**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/latest)
@@ -41,4 +48,4 @@ Windows 10/11 (64-bit). No Unity Editor, no plugins, no changes to your project.
 
 ## Free to try
 
-10,000 characters on sign-up.
+10,000 characters on sign-up. Scanning and preview are free; credits are only spent on export. Starter pack: $3.99 for 150,000 characters (launch price until Feb 1, 2027). Large pack: $19.99 for 1,500,000 characters. One-time payment, credits never expire.
