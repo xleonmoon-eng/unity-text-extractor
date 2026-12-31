@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "Preview-extract all player-visible Unity text to CSV rows for localization.",
+  "description": "Extract Unity text incl. dynamic templates (scripts/prefabs/scenes/.asset) to localization CSV.",
   "name": "io.github.xleonmoon-eng/unity-text-extractor",
   "packages": [
     {
@@ -9,7 +9,7 @@
       "transport": {
         "type": "stdio"
       },
-      "version": "0.1.0"
+      "version": "0.1.2"
     }
   ],
   "repository": {
@@ -17,5 +17,5 @@
     "url": "https://github.com/xleonmoon-eng/unity-text-extractor"
   },
   "title": "Unity Text Extractor",
-  "version": "0.1.0"
+  "version": "0.1.2"
 }
