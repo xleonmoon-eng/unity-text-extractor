@@ -12,13 +12,16 @@ It is a pre-processing and audit tool for Unity Localization and I2 Localization
 
 [![Unity Text Extractor demo](https://img.youtube.com/vi/LI8JDFXEeyk/hqdefault.jpg)](https://www.youtube.com/watch?v=LI8JDFXEeyk)
 
-## Download v1.2.0
+## Download v1.3.0
 
-- [**Download v1.2.0 (GitHub Releases)**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/tag/v1.2.0)
+- [**Windows**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/download/v1.3.0/TextExtractor-Windows-v1.3.0.zip)
+- [**macOS Apple Silicon (M1-M4)**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/download/v1.3.0/TextExtractor-macOS-arm64-v1.3.0.zip)
+- [**macOS Intel**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/download/v1.3.0/TextExtractor-macOS-x64-v1.3.0.zip)
+- [**All releases**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/tag/v1.3.0)
 - [**itch.io**](https://xleonmoon.itch.io/unity-text-extractor)
 - [**Website**](https://unitytextextractor.tech/)
 
-Windows 10/11 (64-bit). It is a desktop app that scans project files directly from disk, so it needs no Unity Editor, installs no plugin into your project, changes nothing in your project, and uploads nothing. It still extracts text when your project has C# compile errors or will not open in the Editor.
+Windows 10/11 (64-bit) and macOS (Apple Silicon and Intel). New in v1.3.0: a macOS version, and Godot support — switch the engine to Godot to scan .tscn scenes, .gd scripts and .tres resources, merge your existing CSV translation table, audit strings still missing from it, and export a Godot CSV (keys plus one column per language). It is a desktop app that scans project files directly from disk, so it needs no Unity Editor, installs no plugin into your project, changes nothing in your project, and uploads nothing. It still extracts text when your project has C# compile errors or will not open in the Editor.
 
 ## The six sources it scans
 
