@@ -2,7 +2,7 @@
   "bin": {
     "unity-text-extractor-mcp": "index.js"
   },
-  "description": "MCP server: extract all player-visible text from a Unity game for localization, including dynamic text templates (interpolated strings $\"You have {coins} coins\", string.Format, placeholder/concatenated sentences). Scans C# scripts (hardcoded & dynamic strings), prefabs (UGUI/TextMeshPro), scenes, ScriptableObject .asset files and existing Unity Localization / I2 Localization CSV tables. Free preview: total string count + first 50 rows with path/line/type. Full translation CSV export, missing-translation audit and table merging at unitytextextractor.tech",
+  "description": "MCP server: extract all player-visible text from a Unity game for localization, including dynamic text templates (interpolated strings, string.Format, placeholder sentences). Scans C# scripts, prefabs (UGUI/TextMeshPro), scenes, ScriptableObject .asset files and your existing Unity Localization String Table CSV / I2 Localization language CSV (old KEY/Id kept, existing translations untouched, new strings appended). Free preview: total count + first 50 rows. Full CSV export and per-language missing-translation audit at unitytextextractor.tech",
   "engines": {
     "node": ">=18"
   },
@@ -51,7 +51,7 @@
   "mcpName": "io.github.xleonmoon-eng/unity-text-extractor",
   "name": "unity-text-extractor-mcp",
   "type": "module",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "homepage": "https://unitytextextractor.tech/",
   "repository": {
     "type": "git",
