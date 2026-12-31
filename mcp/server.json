@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "description": "Extract Unity text incl. dynamic templates (scripts/prefabs/scenes/.asset) to localization CSV.",
+  "description": "Extract Unity text incl. dynamic templates to Unity Localization or I2 Localization CSV.",
   "name": "io.github.xleonmoon-eng/unity-text-extractor",
   "packages": [
     {
@@ -9,7 +9,7 @@
       "transport": {
         "type": "stdio"
       },
-      "version": "0.1.4"
+      "version": "0.1.5"
     }
   ],
   "repository": {
@@ -17,5 +17,5 @@
     "url": "https://github.com/xleonmoon-eng/unity-text-extractor"
   },
   "title": "Unity Text Extractor",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }
