@@ -2,7 +2,7 @@
   "bin": {
     "unity-text-extractor-mcp": "index.js"
   },
-  "description": "MCP server: extract all player-visible text from a Unity game for Unity Localization, including hardcoded strings and dynamic text templates (interpolated strings, string.Format, placeholder sentences). Scans six sources: C# scripts, prefabs (UGUI Text/TextMeshPro), scenes, ScriptableObject .asset files, your existing Unity Localization String Table CSV (full version merges it: old KEY/Id kept exactly, existing translations untouched, new strings appended as new rows), and external JSON/TXT/XML/CSV files plus custom fields (full version deep scan). Free preview: total count + first 50 rows. Full CSV export, per-language missing-translation audit, lossless mode and five switches at unitytextextractor.tech",
+  "description": "MCP server: extract all player-visible text from a Unity game for Unity Localization and I2 Localization, including hardcoded strings and dynamic text templates (interpolated strings, string.Format, placeholder sentences). Scans six sources: C# scripts, prefabs (UGUI Text/TextMeshPro), scenes, ScriptableObject .asset files, your existing localization table (Unity Localization String Table CSV or I2 Localization LanguageSource table; the full Windows desktop version merges it: old KEY/Id and old I2 term Keys kept exactly, existing translations untouched, new strings appended as new rows, and exports the complete translation CSV in Unity Localization format or I2 Localization format as you choose), and external JSON/TXT/XML/CSV files plus custom fields (full version deep scan). Free preview: total count + first 50 rows, no CSV export. Full CSV export in Unity Localization or I2 Localization format, per-language missing-translation audit, lossless mode and five switches at unitytextextractor.tech",
   "engines": {
     "node": ">=18"
   },
@@ -49,14 +49,21 @@
     "lossless-mode",
     "missing-translation-audit",
     "unity-asset-store",
-    "dialogue-extraction"
+    "dialogue-extraction",
+    "i2-localization",
+    "i2",
+    "languagesource",
+    "i2-languagesource",
+    "i2-term",
+    "i2-csv",
+    "term-table"
   ],
   "license": "UNLICENSED",
   "main": "index.js",
   "mcpName": "io.github.xleonmoon-eng/unity-text-extractor",
   "name": "unity-text-extractor-mcp",
   "type": "module",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "homepage": "https://unitytextextractor.tech/",
   "repository": {
     "type": "git",
