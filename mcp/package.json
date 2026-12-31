@@ -1,1 +1,61 @@
-{"bin":{"unity-text-extractor-mcp":"index.js"},"description":"Preview-extract all player-visible text from a Unity project (scripts, prefabs, scenes, .asset, localization tables) for localization. Free preview: total count + first 50 rows. Full CSV export at unitytextextractor.tech","engines":{"node":">=18"},"files":["index.js","README.md","server.json"],"keywords":["mcp","unity","localization","i18n","text-extractor","csv","gamedev"],"license":"UNLICENSED","main":"index.js","mcpName":"io.github.xleonmoon-eng/unity-text-extractor","name":"unity-text-extractor-mcp","type":"module","version":"0.1.0"}
+{
+  "bin": {
+    "unity-text-extractor-mcp": "index.js"
+  },
+  "description": "MCP server: extract all player-visible text from a Unity game for localization, including dynamic text templates (interpolated strings $\"You have {coins} coins\", string.Format, placeholder/concatenated sentences). Scans C# scripts (hardcoded & dynamic strings), prefabs (UGUI/TextMeshPro), scenes, ScriptableObject .asset files and existing Unity Localization / I2 Localization CSV tables. Free preview: total string count + first 50 rows with path/line/type. Full translation CSV export, missing-translation audit and table merging at unitytextextractor.tech",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "server.json"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "unity",
+    "unity3d",
+    "unity-localization",
+    "unity-localization-package",
+    "i2-localization",
+    "localization",
+    "i18n",
+    "internationalization",
+    "extract-strings",
+    "text-extractor",
+    "hardcoded-strings",
+    "translation-csv",
+    "string-table",
+    "prefab-text",
+    "scene-text",
+    "scriptableobject",
+    "textmeshpro",
+    "ugui",
+    "missing-translations",
+    "game-localization",
+    "gamedev",
+    "indie-game",
+    "dynamic-text",
+    "dynamic-strings",
+    "interpolated-strings",
+    "string-format",
+    "format-strings",
+    "placeholder-text",
+    "template-strings",
+    "runtime-text"
+  ],
+  "license": "UNLICENSED",
+  "main": "index.js",
+  "mcpName": "io.github.xleonmoon-eng/unity-text-extractor",
+  "name": "unity-text-extractor-mcp",
+  "type": "module",
+  "version": "0.1.2",
+  "homepage": "https://unitytextextractor.tech/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xleonmoon-eng/unity-text-extractor.git",
+    "directory": "mcp"
+  }
+}
