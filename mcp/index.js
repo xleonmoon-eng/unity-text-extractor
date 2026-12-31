@@ -78,7 +78,7 @@ rl.on('line',line=>{
   if(!line.trim())return;
   let msg; try{msg=JSON.parse(line)}catch{return}
   const reply=result=>process.stdout.write(JSON.stringify({jsonrpc:'2.0',id:msg.id,result})+'\n');
-  if(msg.method==='initialize') reply({protocolVersion:msg.params?.protocolVersion||'2024-11-05',capabilities:{tools:{}},serverInfo:{name:'unity-text-extractor-mcp',version:'0.1.5'}});
+  if(msg.method==='initialize') reply({protocolVersion:msg.params?.protocolVersion||'2024-11-05',capabilities:{tools:{}},serverInfo:{name:'unity-text-extractor-mcp',version:'0.1.6'}});
   else if(msg.method==='tools/list') reply({tools:TOOLS});
   else if(msg.method==='tools/call'){
     const {name,arguments:args}=msg.params||{};
