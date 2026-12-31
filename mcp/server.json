@@ -9,7 +9,7 @@
       "transport": {
         "type": "stdio"
       },
-      "version": "0.1.3"
+      "version": "0.1.4"
     }
   ],
   "repository": {
@@ -17,5 +17,5 @@
     "url": "https://github.com/xleonmoon-eng/unity-text-extractor"
   },
   "title": "Unity Text Extractor",
-  "version": "0.1.3"
+  "version": "0.1.4"
 }
