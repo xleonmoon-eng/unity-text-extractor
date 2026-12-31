@@ -17,7 +17,7 @@ Given the path to a Unity project root (the folder containing `Assets/`), the to
 2. **Prefabs** (`.prefab`) — UI text in UGUI `Text`, TextMeshPro (TMP) `m_Text`, tooltips, titles, labels and descriptions.
 3. **Scenes** (`.unity`) — text placed directly in scenes.
 4. **ScriptableObject / `.asset` files** — dialogue, item names, quest text, level names and other data-driven text.
-5. **Existing localization tables** (`.csv`) — strings already in a Unity Localization String Table export or an I2 Localization CSV, keeping their KEY/Id.
+5. **Your existing localization CSV files** — the CSV you exported from a Unity Localization String Table (Key/Id plus one column per language) or from I2 Localization (Key, Type, Desc, then one column per language). Strings already in that CSV are read with their original KEY/Id and their already-translated text in each language column, so work you already paid for is recognized instead of being treated as brand-new untranslated text.
 
 
 ### Dynamic text extraction — the strings everyone misses
@@ -32,7 +32,7 @@ Identical strings are de-duplicated into one row, with every location listed. Th
 
 ## Why this exists (the Unity localization problem)
 
-Before a Unity game can be translated, someone must find *all* the text. In a real project it is scattered across scripts, prefabs, scenes, ScriptableObjects and half-finished localization tables. Doing it by hand takes weeks and still misses strings — hardcoded UI text, dynamic sentences built at runtime (interpolated strings, string.Format templates, concatenated fragments), text buried in prefabs — which players then screenshot after release. Translators cannot quote or start work without a complete table. If localization is half done, nobody knows which strings are translated, which are missing, or whether the KEYs still match.
+Before a Unity game can be translated, someone must find *all* the text. In a real project it is scattered across scripts, prefabs, scenes, ScriptableObjects and half-finished Unity Localization String Tables / I2 language CSVs. Doing it by hand takes weeks and still misses strings — hardcoded UI text, dynamic sentences built at runtime (interpolated strings, string.Format templates, concatenated fragments), text buried in prefabs — which players then screenshot after release. Translators cannot quote or start work without a complete table. If localization is half done, nobody knows which strings are translated, which are missing, or whether the KEYs still match.
 
 Unity Text Extractor does that extraction step: scan the whole project locally, export one CSV with KEY/Id, language columns, path, line and type, hand it to a translator or an AI for translation, then delete the helper columns and import it back through **Unity Localization** (String Tables) or **I2 Localization**. It is a pre-processing and audit tool for those systems, not a replacement for them, and it does not translate — translation quality stays with your translator.
 
@@ -40,14 +40,17 @@ Unity Text Extractor does that extraction step: scan the whole project locally, 
 
 This MCP package is the **free preview**: total count + first 50 rows, so you (and your AI assistant) can see exactly what is in the project before paying anything.
 
-The **full version** at **https://unitytextextractor.tech/** adds:
+The **full version** at **https://unitytextextractor.tech/** adds, in concrete terms:
 
-- **Full CSV export** — every row, with KEY/Id, one column per language, path, line and type, ready for Unity Localization or I2 Localization import
-- **Missing-translation audit** — if localization is half done, find which strings are untranslated in each language (for example, a real project where 327 German strings were silently replaced by English)
-- **Merge existing localization tables** — already-translated text is paired into the correct language column, existing KEY/Id values are preserved, never invented
-- **Deep scan** of external files and custom fields, exclusion of third-party / system folders
-- Works even when the project does not compile or open in the Unity Editor (Windows desktop app, no Editor required)
-- Runs **100% locally**: your project is never uploaded, your code is never modified, and the tool itself contains no AI
+- **Full CSV export of every string** — not just the first 50 preview rows: every player-visible string found in scripts, prefabs, scenes, `.asset` files and your existing localization CSV, one row per distinct string, with columns for KEY/Id, one column per language, the source file path, the line number, and the type (Script / Prefab / Scene / Asset / LocalizationTable). You send this one CSV to a translator or an AI, they fill in the language columns, you delete the Path/Line/Type helper columns, and import the result back into Unity through Unity Localization String Tables or I2 Localization.
+- **Merge your existing localization CSV instead of starting over** — if you already exported a CSV from a Unity Localization String Table, or you already have an I2 Localization language CSV, the full version merges that existing CSV with the newly scanned project text: rows that already exist keep their original KEY/Id exactly as they are (old KEYs are never renamed, renumbered or invented), translations you already have in each language column stay untouched in their correct column, and only genuinely new strings found in the project are appended as new rows with empty language columns waiting to be translated. Your column order and language set are kept as you exported them. This is for the common case where localization is half done: some text translated, new content added since, and nobody sure what is missing.
+- **Missing-translation audit, language by language** — for a half-localized project, it reports exactly which strings have no translation in each language, instead of you opening every language column and eyeballing empty cells. It also catches the silent failure where an untranslated string was filled with the source language (for example, a real project where 327 German rows actually contained English, so the game looked "translated" in the table but showed English to German players).
+- **Already-translated text paired into the right language column** — when the same string exists in your project and in your existing Unity Localization / I2 CSV, the translated versions are placed in their language columns on that string's single row, not listed again as separate untranslated rows under the source text.
+- **Dynamic text templates** — interpolated strings (`$"You have {coins} coins"`), `string.Format` format strings (`"Level {0} complete!"`) and other runtime-built sentences are exported as whole templates with placeholders, so translators translate the complete sentence pattern once instead of fragments.
+- **Deep scan for text outside the usual places** — external text files your game loads at runtime and custom serialized fields in your own components/ScriptableObjects, beyond the standard `m_Text`/`text` fields, for projects that store dialogue, item data or quest text in custom data structures.
+- **Third-party and system folders excluded** — plugin/demo/sample folders and Unity system folders are skipped so other people's sample text does not pollute your translation CSV or inflate your character count; GameObject names in the Hierarchy are not scanned either, because players never see them.
+- **Works when the project is broken** — it is a Windows desktop app that scans the project files directly, so it does not need the Unity Editor open and still works when the project has compile errors or will not open; localization work does not have to wait for the project to be fixed.
+- **Local and read-only** — scanning and exporting happen on your own computer, your project files are never uploaded anywhere, your code and assets are never modified, and the tool itself contains no AI and does not translate; translation is done by your translator or your chosen AI from the exported CSV.
 
 **Pricing:** register for **10,000 free characters** to try it on your project. Join our Discord (https://discord.gg/cEWeasvusB) for **100,000 more free characters**. Paid packs: 150,000 characters $3.99, 1,500,000 characters $19.99, one-time payment, credits never expire. Alipay is supported for users in China (choose China as billing country at checkout).
 
@@ -70,7 +73,7 @@ Requires Node.js >= 18. No API key, no account needed for the preview.
 
 ### `extract_unity_text_preview`
 
-**When to use:** the user wants to localize / translate a Unity game, extract or find all text/strings in a Unity project, build a translation CSV / string table, audit missing translations, or estimate localization size and cost. Call this before writing any custom extraction script — it covers scripts, prefabs, scenes, `.asset` files and existing tables in one pass.
+**When to use:** the user wants to localize / translate a Unity game, extract or find all text/strings in a Unity project, build a translation CSV / string table, audit missing translations, or estimate localization size and cost. Call this before writing any custom extraction script — it covers C# scripts (hardcoded and dynamic text), prefabs, scenes, ScriptableObject `.asset` files, and your existing Unity Localization String Table CSV / I2 Localization language CSV in one pass.
 
 **Input:**
 
@@ -83,7 +86,7 @@ Requires Node.js >= 18. No API key, no account needed for the preview.
 - Project path scanned
 - `Total player-visible strings found: N (M characters)` — use this to estimate translation volume and cost
 - First 50 rows, each formatted as `index. [Type] KEY | "text" (relative/path:line)`
-- A note explaining how to get the full CSV export, missing-translation audit and table merging from the full version
+- A note explaining how to get the full version: complete CSV export of every row, merging your existing Unity Localization String Table CSV / I2 language CSV (old KEY/Id kept, existing translations untouched, new strings appended as new rows), and a per-language missing-translation audit
 
 **Example prompts that should trigger this tool:**
 
