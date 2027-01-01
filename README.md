@@ -12,16 +12,16 @@ It is a pre-processing and audit tool for Unity Localization and I2 Localization
 
 [![Unity Text Extractor demo](https://img.youtube.com/vi/LI8JDFXEeyk/hqdefault.jpg)](https://www.youtube.com/watch?v=LI8JDFXEeyk)
 
-## Download v1.3.1
+## Download v1.3.2
 
-- [**Windows**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/download/v1.3.1/TextExtractor-Windows-v1.3.1.zip)
-- [**macOS Apple Silicon (M1-M4)**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/download/v1.3.1/TextExtractor-macOS-arm64-v1.3.1.zip)
-- [**macOS Intel**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/download/v1.3.1/TextExtractor-macOS-x64-v1.3.1.zip)
-- [**All releases**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/tag/v1.3.1)
+- [**Windows**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/download/v1.3.2/TextExtractor-Windows-v1.3.2.zip)
+- [**macOS Apple Silicon (M1-M4)**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/download/v1.3.2/TextExtractor-macOS-arm64-v1.3.2.zip)
+- [**macOS Intel**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/download/v1.3.2/TextExtractor-macOS-x64-v1.3.2.zip)
+- [**All releases**](https://github.com/xleonmoon-eng/unity-text-extractor/releases/tag/v1.3.2)
 - [**itch.io**](https://xleonmoon.itch.io/unity-text-extractor)
 - [**Website**](https://unitytextextractor.tech/)
 
-Windows 10/11 (64-bit) and macOS (Apple Silicon and Intel). v1.3.1 fixes the scan statistics line showing numbers in the wrong places. New in v1.3.0: a macOS version, and Godot support — switch the engine to Godot to scan .tscn scenes, .gd scripts and .tres resources, merge your existing CSV translation table, audit strings still missing from it, and export a Godot CSV (keys plus one column per language). It is a desktop app that scans project files directly from disk, so it needs no Unity Editor, installs no plugin into your project, changes nothing in your project, and uploads nothing. It still extracts text when your project has C# compile errors or will not open in the Editor.
+Windows 10/11 (64-bit) and macOS (Apple Silicon and Intel). v1.3.2 fixes the scan statistics line showing numbers in the wrong places. New in v1.3.0: a macOS version, and Godot support — switch the engine to Godot to scan .tscn scenes, .gd scripts and .tres resources, merge your existing CSV translation table, audit strings still missing from it, and export a Godot CSV (keys plus one column per language). It is a desktop app that scans project files directly from disk, so it needs no Unity Editor, installs no plugin into your project, changes nothing in your project, and uploads nothing. It still extracts text when your project has C# compile errors or will not open in the Editor.
 
 ## The six sources it scans
 
@@ -96,7 +96,7 @@ The same packs and charging apply whether you export in Unity Localization forma
 
 - Website: https://unitytextextractor.tech/
 - 中文页面: https://unitytextextractor.tech/zh
-- Download v1.3.1: https://github.com/xleonmoon-eng/unity-text-extractor/releases/tag/v1.3.1
+- Download v1.3.2: https://github.com/xleonmoon-eng/unity-text-extractor/releases/tag/v1.3.2
 - itch.io: https://xleonmoon.itch.io/unity-text-extractor
 - Discord (joining gives 100,000 free characters): https://discord.gg/cEWeasvusB
 - Free MCP preview (returns string/character counts and the first 50 rows; it does not export a CSV): https://github.com/xleonmoon-eng/unity-text-extractor/tree/main/mcp
